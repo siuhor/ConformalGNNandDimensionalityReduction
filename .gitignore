@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+src/data/
+src/*.tar.gz
+.env
+resultsMock/
+data/
+evaluation/*_images/
+debug/*
+.vscode/*
