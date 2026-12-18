@@ -71,6 +71,16 @@ compatible with your system. Then set the environment variables required by
 the selected sweep file before running it from `src/`. Dataset loading uses
 PyTorch Geometric's Planetoid datasets.
 
+## Environment
+
+All experiments were run on CPUs (no GPU) on the HPC system RAMSES of the
+University of Cologne, with four logical CPUs and 8 GB of memory per job, using:
+
+- Python 3.12.3
+- PyTorch 2.13.0+cpu
+- PyTorch Geometric 2.8.0.post1
+- the packages and versions listed in `src/requirements.txt`
+
 ## Evaluation
 
 Open the relevant notebook in `evaluation/` to load result CSVs, aggregate

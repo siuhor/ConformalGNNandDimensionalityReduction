@@ -3,7 +3,13 @@ from torch import nn
 
 
 class FeatureAutoencoder(nn.Module):
-    """Feature autoencoder architecture used by Morehead et al."""
+    """Feature autoencoder architecture.
+    
+    Architecture and training hyperparameters follow Morehead et al. (2023),
+    "Semi-Supervised Graph Learning Meets Dimensionality Reduction", ICMLA 2023.
+    Reference implementation (MIT License, (c) 2021 Alex Morehead):
+    https://github.com/amorehead/SSL-With-DR-And-GNNs/blob/main/autoencoder.py
+    """
 
     def __init__(self, input_dim, latent_dim=100, hidden_dim=1024):
         super().__init__()

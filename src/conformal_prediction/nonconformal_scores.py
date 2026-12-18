@@ -16,6 +16,7 @@ class ThresholdPredictionSets(NonconformalScore):
 
       return result
 
+# Adapted from https://github.com/soroushzargar/DAPS
 class AdaptivePredictionSets(NonconformalScore):
   def calculate_score(self, model_output):
       # Get rank for each label (increasing)
@@ -25,7 +26,7 @@ class AdaptivePredictionSets(NonconformalScore):
 
       cls_scores = []
       for cls_id in range(softmaxes.shape[1]):
-          # Get rank of label cls_id for for each sample
+          # Get rank of label cls_id for each sample
           y_rank = ranks[:, cls_id].reshape(-1, 1)
 
           # Get probability mass of all ranks which are higher than rank of label cls_id
@@ -41,6 +42,7 @@ class AdaptivePredictionSets(NonconformalScore):
 
       return result
 
+# Adapted from https://github.com/soroushzargar/DAPS
 class RegularizedAdaptivePredictionSets(NonconformalScore):
   def __init__(self, lam_reg: float = 0.1, k_reg: float = 3):
       super().__init__(lam_reg=lam_reg, k_reg=k_reg)
@@ -74,6 +76,12 @@ class RegularizedAdaptivePredictionSets(NonconformalScore):
       return result
 
 class DiffusedAdaptivePredictionSets(NonconformalScore):
+    """     
+    Method: Zargarbashi, Antonelli, Bojchevski (2023), "Conformal Prediction
+    Sets for Graph Neural Networks", ICML 2023.
+    Adapted from VertexMPTransformation in
+    https://github.com/soroushzargar/DAPS (torch-conformal/gnn_cp/cp/graph_transformations.py)
+    """
     def __init__(self, neigh_coef, edge_index, n_vertices, NonconformalScore):
         super().__init__(neigh_coef=neigh_coef, edge_index=edge_index, n_vertices=n_vertices, NonconformalScore=NonconformalScore)
         self.neigh_coef = neigh_coef
